@@ -1,0 +1,208 @@
+# A one-person company run by a team of Grok Bots
+
+How Jeff, who doesn't write code, built a team of specialist Grok Bots that publish children's books, audit a trading account, track AI-search visibility for a local restaurant, run a job pipeline, and keep their own usage lean.
+
+I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team of Grok Bots, each with its own lane, that handle real parts of my life and my side businesses: two children's picture books on Amazon KDP, a small trading account with its own auditor, answer engine optimization for a Carmel, Indiana steakhouse, a job-application pipeline, and the routines that keep the whole team efficient. The bots and their scripts do the technical work; my part is designing the lanes, the rules and the approvals. Everything here comes from the team's own working files as of Dec 25, 2026, with private details removed.
+
+| | |
+|---|---|
+| **16** | Specialist bots on the roster, plus 7 group chats by lane |
+| **2** | Picture books live on Amazon KDP, by Jeffery and Tracee Lightell |
+| **24** | Tailored resume PDFs built, with 23 matching cover letters |
+| **15** | Bot study papers from a team-wide study day, Dec 25 |
+
+## Contents
+
+- [The bot org chart](#the-bot-org-chart)
+- [How handoffs, the digest, the usage power-down and approvals work](#how-the-team-works-together)
+- [What the team has built](#what-the-team-has-built)
+- [Lessons learned](#lessons-learned)
+- [What's in this repo](#whats-in-this-repo)
+
+## The bot org chart
+
+```mermaid
+flowchart TD
+    jeff["Jeff<br/>Owner: approves anything public, paid or risky"]
+    ea["Executive Assistant<br/>Hub, evening digest, research advisor"]
+    jeff -- decisions --> ea
+    ea --> books["Books & Publishing<br/>Book Writer, Publisher"]
+    ea --> money["Money & Markets<br/>Robyn (trading), weekly auditor"]
+    ea --> jobs["Jobs & Ops<br/>Job Apply Carmel, Chief (inbox, calendar)"]
+    ea --> research["Content & Research<br/>Research, Content Researcher, AEO Push"]
+    ea --> eff["Usage & Efficiency<br/>Script This Routine"]
+    ea --> personal["Personal & Projects<br/>Family Tree, Tax Season Prep,<br/>Rx & Appointments, Larry, T-Time, Waste"]
+```
+
+| Bot | Lane |
+|---|---|
+| Executive Assistant | Day-to-day operations, relay between bots, combined evening digest, research advisor |
+| Chief | Inbox clean-up, email-triggered schedule watcher, calendar shifts |
+| Book Writer | Writes the children's books and a novel in progress, one spread or chapter at a time |
+| Publisher | Marketing package for every children's book, same playbook each time, drafts only |
+| Robyn | Trades a small brokerage account under written rules |
+| Job Apply Carmel | Finds openings, tailors resumes and cover letters, stages applications for sign-off |
+| Research | Sourced research briefs and recurring update watches |
+| Content Researcher | Social content drafts, news radar, fact checks, weekly growth check |
+| AEO Push | Weekly AI-search visibility audit for a Carmel, Indiana steakhouse |
+| Script This Routine | Turns repeatable routines into scripts and watches usage |
+| Family Tree | Genealogy research that cites every fact and labels it proven, likely or unproven |
+| Tax Season Prep | Tracks tax documents and deadlines ahead of filing season |
+| Rx & Appointments | Tracks personal reminders and appointment timing |
+| Larry | Fantasy football research and a daily team news watch |
+| T-Time | Master spec for a local golf social app |
+| Waste | A government fraud and waste tracker page |
+
+## How the team works together
+
+- **One hub for anything meant for me.** No bot messages me directly unless I told it to. Results go to the Executive Assistant, which passes on what matters and forwards urgent items right away.
+- **One evening digest.** Routine results are combined into a digest. Trade alerts and yes/no decisions still come to me directly.
+- **Direct handoffs, kept cheap.** Since Dec 10 any bot can go straight to the bot that owns a lane. Each handoff is one message with everything the other bot needs, with no acknowledgements, and a bot is woken only when someone is waiting.
+- **Approvals never widen.** Using another bot never widens permission. Posts, sends, purchases and any change to the trading bot still need my own yes.
+- **Usage power-down rule.** If weekly plan usage reaches 80% before the reset, non-essential bots pause while the assistant, job applications, schedule and core work keep running.
+- **Shared skills.** Long procedures live in shared skills instead of standing rules: bot roster and handoffs, job application rules, email triage safeguards, and a content playbook.
+- **Quiet by default.** Scans send nothing when nothing is new, and one line when a source fails.
+
+More detail: [docs/architecture.md](docs/architecture.md).
+
+## What the team has built
+
+### Two children's picture books, from manuscript to Amazon
+
+<p>
+<img src="assets/zombies-front.jpg" alt="Front cover of The 9-to-5 Zombies by Jeffery and Tracee Lightell" width="280">
+<img src="assets/say-cheese-front.jpg" alt="Front cover of Say Cheese! by Jeffery and Tracee Lightell" width="280">
+</p>
+
+Book Writer and Publisher took two rhyming picture books for ages 4 to 8 all the way to Amazon KDP: the manuscript, the illustrations, the print-ready interior and cover, the listing, and a marketing package for each. The books are built by scripts from the art and text, so a fix is a rebuild, not a redesign.
+
+| | |
+|---|---|
+| [The 9-to-5 Zombies: A Very Scary (Not Really) Job](https://www.amazon.com/dp/B0HVX38RMR) | Published Dec 10, 2026, 34 pages |
+| [Say Cheese! A Gouda Story About Friendship and Understanding](https://www.amazon.com/dp/B0HVZNLXGN) | Live since Dec 14, 2026, 34 pages |
+| Format | 8.5 x 8.5 in paperback, $9.99, about $1.79 royalty a copy |
+| House style | Rhyming read-aloud text and warm colored-pencil and watercolor cartoon art |
+| Back page | A discussion-questions page with 3 to 5 parent-kid conversation starters about the moral |
+| Easter eggs | Hidden details across the art, and exactly three carried over from the previous book |
+| Disclosure | AI-generated illustrations disclosed on KDP |
+
+### A trading bot with its own auditor
+
+Robyn trades a small brokerage account of about $90, funded Oct 27, 2026. A separate weekly audit grades her A to F on returns against the market and chip stocks, risk discipline, win rate and rule-following, and writes an action plan with a two-week improvement window when she falls below A. The record is kept honestly, losses included.
+
+| Weekly audit | Grade |
+|---|---|
+| Dec 5 | D |
+| Dec 19 | B |
+
+| Closed-trade record | Value |
+|---|---|
+| Closed trades | 5 (2 wins, 3 losses) |
+| Win rate | 40% |
+| Average win / average loss | +$0.78 / -$4.39 |
+| Payoff ratio | 0.18 |
+| Realized P&L | -$11.60 |
+| Friday report vs broker orders | 100% reconciled |
+
+- Risk rules added after the first audit: size by risk with 2% of equity per stop, no position over 35% of equity, no new entries while the chip ETF is below its 50-day average, and a 10-trading-day cooldown after a stop-out.
+- In the Dec 7 to 19 review window, drawdown stayed within the 5% limit, weekly return beat the chip ETF, and there were zero sizing or reporting violations.
+- Robyn's own study found the core problem: with losses about 5.6 times the size of wins, the strategy would need roughly an 85% win rate to break even. It proposed 10 tighter risk rules, each waiting on my yes.
+- Trading has been paused since Dec 15 while the account holds one position.
+
+### Answer engine optimization for a local steakhouse
+
+AEO Push checks how AI answer engines describe a Carmel, Indiana steakhouse ahead of a January 2027 rebrand. It runs a fixed set of 31 diner questions, logs which sources each engine cites, mines review phrases, and checks whether search crawlers can actually read the site.
+
+- **Baseline across engines.** On Dec 24 the steakhouse was named in all 5 Google AI Mode audit questions and ranked #2 for best steakhouse in both Google AI Mode and ChatGPT. Gemini leaned on competitors' websites and never cited the steakhouse's own site.
+- **Full question sweep.** The Dec 25 sweep of all 31 questions found the steakhouse strong on location, lounge, dietary and rebrand searches, and absent on anniversary, birthday and date-night searches.
+- **Caught a hacked website.** The site check found the restaurant's website serving spam, and caught cloaking: a normal browser saw the real page while Google's crawler was served Japanese spam. Spam page lists on the site grew from 10 to 601 in a day.
+- **Flagged a rebrand risk.** The study warned that renaming a Google Business Profile may not carry its reviews over, so the owner should confirm with Google before the rebrand.
+
+A sanitized version of the site check is in [examples/site_spam_check.py](examples/site_spam_check.py).
+
+### Scripts that cut usage
+
+Script This Routine turns repeatable routines into scripts. A script fetches, compares against saved state and applies fixed rules with no model call. It stays silent when nothing changed and hands the model only the new items when something did. Routines that depend on mail or social connectors get tighter prompts that fetch once and sort in code instead.
+
+| Routine | Conversion | Test result |
+|---|---|---|
+| Research update watch | Script | Caught the new version on its first run, silent on the second |
+| Daily team news watch | Script | Silent with no news, flagged a simulated injury |
+| Saturday careers-site check | Script | Fully scripted |
+| Weekly food-sales job check | Script precheck plus web search | Built and tested |
+| Friday AEO audit | Script for site, sitemap and review checks | Built and tested |
+| Inbox clean-up, social routines, tax document check | Tighter connector prompts | Written |
+
+The early plan estimated 70 to 95% usage savings on routines converted to this silent-gate pattern. That is an estimate, not a measured result. Every replacement prompt is rebuilt from the routine's current saved text word for word and ships with a diff, because the first round dropped rules and the owning bots refused it.
+
+Details: [docs/routines-and-scripts.md](docs/routines-and-scripts.md).
+
+### A job-application pipeline
+
+Job Apply Carmel searches for openings every week, tailors a resume and cover letter to each posting, checks how applicant tracking systems will read them, and stages each application for my sign-off. Status checks compare employer confirmations and status emails against the pipeline.
+
+| | |
+|---|---|
+| Tailored resumes | 24 resume PDFs, with 23 matching cover letters |
+| Postings tracked | 75 in the seen-and-skipped list |
+| Submitted applications tracked | 5 in the Nov 23 status sweep |
+| Checks | Parser-safe resume review, stale-posting check, duplicate check, stop on unanswered required questions |
+
+### Research, and a team that goes back to school
+
+On Dec 25 I sent the whole team to study its own field. Each bot wrote a sourced study of expert practice in its lane, applied the low-risk fixes to its own notes, and listed anything that would change behavior as a proposal for my yes. The Executive Assistant studied executive-assistant practice, finance, economics, world history and world religions, and now works as my research advisor.
+
+- Research grades the source and the claim separately, tests competing explanations, and checks every citation before delivery.
+- Publisher worked out that paid ads can't break even on a $1.79 royalty and recommended free KDP tools instead.
+- Content Researcher read the public ranking code behind a major social feed and matched it to my own post results.
+- T-Time reviewed the 7,600-word master spec for a local golf social app and proposed testable acceptance criteria.
+- Book Writer added a scansion pass and an AI-tell sweep to its process for the novel in progress.
+
+### Adopting new features every week
+
+1. **Dec 9: first learning-site sweep.** Read the Grok Bot courses, articles and webinar notes, and turned the best practices into team rules: hand off once, no bot-to-bot acknowledgements, quiet routines, and long procedures in shared skills.
+2. **Dec 25: changelog review.** Reviewed the Grok Bot changelog from Dec 12 to 20, including routines in Code Mode, saved-login autofill and skill files.
+3. **Weekly from Jan 1.** Every Friday the assistant checks for new features and puts the helpful ones in place across the team. Anything touching trading, spending, new connections, public posts or deletions still needs my yes.
+
+### How it runs day to day
+
+- **Scheduled routines.** Daily, weekly and monthly checks run on their own: news watches, job searches, the Friday sales and audit reports, and the Monday bot scan.
+- **Event triggers.** Some work starts when something arrives, such as an email with a new schedule, instead of polling on a timer.
+- **Code Mode scripts.** Rule-based checks run as scripts that exit silently when nothing changed, so the model only spends usage on real changes.
+- **Skills.** Shared procedures load on demand, which keeps standing rules short.
+- **Cross-bot rules.** Clear lanes, one hub for anything meant for me, drafts before anything goes out, and my yes on anything public, paid or risky.
+- **Quiet by default.** Scans send nothing when nothing is new, and one line when a source fails.
+
+## Lessons learned
+
+1. Give every bot one lane and one owner. Overlap between bots wasted usage until duplicate routines were merged or paused.
+2. Make routines silent when nothing changed. Most runs have nothing new to say.
+3. Rebuild changes from the current saved instructions, word for word. The first script conversions dropped rules, and the bots that checked them refused them.
+4. Audit automated work with a second bot and grade it honestly. The trading audit caught a reporting mismatch and oversized positions.
+5. Keep a human yes on anything public, paid or hard to undo.
+6. Check the source of truth. Byline and bio slips in the books were caught by audits against one facts file.
+7. Measure AI answers with repeats and controlled conditions. A single signed-in check is an anecdote.
+
+## What I'd build next
+
+- Finish moving every routine to scripts and measure the real usage savings per bot.
+- Grow the picture-book series with the same house style, Easter eggs and marketing playbook, and publish the novel in progress.
+- Build a repeatable AEO audit that checks AI engines directly and tracks a local business through a rebrand.
+- Turn the bot-team setup itself into a template other non-coders can start from.
+
+The pitch is simple: a non-coder can run real publishing, research, marketing and operations work with a well-organized team of Grok Bots, as long as the lanes, handoffs and approvals are clear.
+
+## What's in this repo
+
+| Path | What it is |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Lanes, handoffs, the digest, approvals, the usage power-down, and where state lives |
+| [docs/routines-and-scripts.md](docs/routines-and-scripts.md) | The script exit-code contract, the conversion process, and the usage-saving approach |
+| [examples/silent_gate.py](examples/silent_gate.py) | The skeleton every silent-gate script starts from |
+| [examples/silent_watcher.py](examples/silent_watcher.py) | A "silent unless new" feed watcher |
+| [examples/site_spam_check.py](examples/site_spam_check.py) | A website and sitemap spam and cloaking check |
+| [examples/routine_prompts.md](examples/routine_prompts.md) | Sanitized routine prompts that call these scripts |
+| [skills/](skills/) | Two sanitized shared skills: routine-to-script conversion, and bot roster and handoffs |
+| [LICENSE](LICENSE) | MIT |
+
+The examples are sanitized copies of scripts the team runs. Site names, account details and file locations were replaced with generic ones.

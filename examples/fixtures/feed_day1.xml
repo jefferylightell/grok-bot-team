@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Example product updates</title>
+<link>https://example.com/</link>
+<item><title>Version 1.2 released</title><link>https://example.com/news/v1-2</link><guid>v1-2</guid><pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate></item>
+<item><title>Holiday schedule</title><link>https://example.com/news/holiday</link><guid>holiday</guid><pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate></item>
+</channel></rss>
