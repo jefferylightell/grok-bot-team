@@ -27,6 +27,7 @@ I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team o
 - [Who's Your Fore: a golf app in progress](#whos-your-fore-a-golf-app-in-progress)
 - [CurbWell: a trash-valet idea in early planning](#curbwell-a-trash-valet-idea-in-early-planning)
 - [A family road trip planned by Grok Bot](#a-family-road-trip-planned-by-grok-bot)
+- [Family history research](#family-history-research)
 - [Run the examples](#run-the-examples)
 - [Lessons learned](#lessons-learned)
 - [What's in this repo](#whats-in-this-repo)
@@ -219,6 +220,20 @@ In early October 2026, my primary Grok Bot planned a family drive from Carmel, I
 - **Weather checks.** It checked forecasts for each driving day and for the balloon launch, including a later update when the wind forecast changed.
 - **Hands-free on the road.** During the drive, voice calls asked for cheaper hotels than the ones discussed so far, and the bot came back with live cheaper options in the towns along the way. On the last leg it checked road construction and closures on the mountain route into Gilbert.
 
+### Family history research
+
+The Family Tree bot researches my family history with professional genealogy methods, and traces lines back to the late 1800s in the Gulf South. Family details stay private, so this covers the method only.
+
+- **Genealogical Proof Standard.** A family link is called "proven" only after it passes the standard's five checks: reasonably exhaustive research, a citation for every fact, reliable evidence that is correlated and interpreted, conflicting evidence resolved, and a soundly reasoned written conclusion. Otherwise it stays "likely" or "unproven."
+- **Sources graded by evidence class.** Every citation is tagged as an original or derivative source, as primary or secondary information, and as direct, indirect or negative evidence, so each record is weighed on its merits.
+- **FAN / cluster method.** To tell apart people with the same name, it researches their family, associates and neighbors, and joins two records only when several details agree.
+- **Indexes are pointers.** Facts from indexes and transcriptions are marked as such until the record image or an original-level copy confirms them.
+- **Research log.** Every search is logged with its terms, spelling variants and result. A blocked site is logged as "not searched," never as "no record."
+- **Free record sources.** FamilySearch blocks automated access, so the bot found free Louisiana, New Orleans, Mississippi, census, city-directory and newspaper sources that cover much of the same ground.
+- **Human steps handed off.** Phone lookups on sites that need a sign-in, and ordering paid record copies, come to me as proposals and happen only with my approval.
+
+Details: [docs/family-tree.md](docs/family-tree.md).
+
 ## Lessons learned
 
 1. Give every bot one lane and one owner. Overlap between bots wasted usage until duplicate routines were merged or paused.
@@ -278,6 +293,7 @@ The [examples workflow](.github/workflows/examples.yml) runs these same commands
 | [docs/architecture.md](docs/architecture.md) | Lanes, handoffs, the digest, approvals, the usage power-down, and where state lives |
 | [docs/whos-your-fore.md](docs/whos-your-fore.md) | Sanitized summary of the Who's Your Fore golf app spec, which is still in progress |
 | [docs/curbwell.md](docs/curbwell.md) | The CurbWell trash-valet idea, in early planning, and how the bot team could run it |
+| [docs/family-tree.md](docs/family-tree.md) | How the Family Tree bot researches family history: the Genealogical Proof Standard, evidence classes, the FAN method, the research log and free record sources |
 | [docs/routines-and-scripts.md](docs/routines-and-scripts.md) | The script exit-code contract, the conversion process, and the usage-saving approach |
 | [examples/silent_gate.py](examples/silent_gate.py) | The skeleton every silent-gate script starts from |
 | [examples/silent_watcher.py](examples/silent_watcher.py) | A "silent unless new" feed watcher |
