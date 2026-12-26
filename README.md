@@ -24,7 +24,7 @@ I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team o
 - [The bot org chart](#the-bot-org-chart)
 - [How handoffs, the digest, the usage power-down and approvals work](#how-the-team-works-together)
 - [What the team has built](#what-the-team-has-built)
-- [TeeMates: a golf app in progress](#teemates-a-golf-app-in-progress)
+- [Who's Your Fore: a golf app in progress](#whos-your-fore-a-golf-app-in-progress)
 - [CurbWell: a trash-valet idea in early planning](#curbwell-a-trash-valet-idea-in-early-planning)
 - [A family road trip planned by Grok Bot](#a-family-road-trip-planned-by-grok-bot)
 - [Run the examples](#run-the-examples)
@@ -185,15 +185,15 @@ On Dec 25 I sent the whole team to study its own field. Each bot wrote a sourced
 - **Cross-bot rules.** Clear lanes, one hub for anything meant for me, drafts before anything goes out, and my yes on anything public, paid or risky.
 - **Quiet by default.** Scans send nothing when nothing is new, and one line when a source fails.
 
-### TeeMates: a golf app in progress
+### Who's Your Fore: a golf app in progress
 
-TeeMates is a local Indiana golf social app, and it is a **specification in progress, not a shipped app**. Nothing has been built yet. It is designed phone-first for older players, with large text and as few taps as possible.
+Who's Your Fore is a local Indiana golf social app. The name is a golf play on words; the working name was TeeMates. It is a **specification in progress, not a shipped app**. Nothing has been built yet. It is designed phone-first for older players, with large text and as few taps as possible.
 
 - **Core features in the spec:** email-code sign-in, round logging by typing or voice, tee-time posts and invite-only groups, friends, course and regional leaderboards, a verified course directory, and report and block on every profile and chat. No payments in the app.
 - **How the spec gets written:** the T-Time bot owns the master spec and writes it section by section. On the Dec 25 study day it reviewed the spec against how AI coding agents work and proposed testable acceptance criteria, a non-goals list and a build order, each waiting on my yes.
 - **Next step:** close the gaps T-Time found so the spec is build-ready, then build the app with Grok Build.
 
-Details: [docs/teemates.md](docs/teemates.md).
+Details: [docs/whos-your-fore.md](docs/whos-your-fore.md).
 
 ### CurbWell: a trash-valet idea in early planning
 
@@ -235,7 +235,7 @@ In early October 2026, my primary Grok Bot planned a family drive from Carmel, I
 - Grow the picture-book series with the same house style, Easter eggs and marketing playbook, and publish the novel in progress.
 - Build a repeatable AEO audit that checks AI engines directly and tracks a local business through a rebrand.
 - Turn the bot-team setup itself into a template other non-coders can start from.
-- Make the TeeMates golf app spec build-ready and build it with Grok Build.
+- Make the Who's Your Fore golf app spec build-ready and build it with Grok Build.
 
 The pitch is simple: a non-coder can run real publishing, research, marketing and operations work with a well-organized team of Grok Bots, as long as the lanes, handoffs and approvals are clear.
 
@@ -276,7 +276,7 @@ The [examples workflow](.github/workflows/examples.yml) runs these same commands
 | Path | What it is |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Lanes, handoffs, the digest, approvals, the usage power-down, and where state lives |
-| [docs/teemates.md](docs/teemates.md) | Sanitized summary of the TeeMates golf app spec, which is still in progress |
+| [docs/whos-your-fore.md](docs/whos-your-fore.md) | Sanitized summary of the Who's Your Fore golf app spec, which is still in progress |
 | [docs/curbwell.md](docs/curbwell.md) | The CurbWell trash-valet idea, in early planning, and how the bot team could run it |
 | [docs/routines-and-scripts.md](docs/routines-and-scripts.md) | The script exit-code contract, the conversion process, and the usage-saving approach |
 | [examples/silent_gate.py](examples/silent_gate.py) | The skeleton every silent-gate script starts from |

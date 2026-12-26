@@ -1,8 +1,8 @@
-# TeeMates: a golf app in progress
+# Who's Your Fore: a golf app in progress
 
 **Status: a specification in progress. No app has been built or released.**
 
-TeeMates is a local Indiana golf social app. The plan is to launch at one central Indiana course and then add more courses nearby. It is designed phone-first, with large text and as few taps as possible, for older players.
+Who's Your Fore is a local Indiana golf social app. The name is a golf play on words; the working name was TeeMates. The plan is to launch at one central Indiana course and then add more courses nearby. It is designed phone-first, with large text and as few taps as possible, for older players.
 
 The T-Time bot owns the master spec and writes it section by section. The next step is to make the spec fully build-ready and then build the app with Grok Build.
 
