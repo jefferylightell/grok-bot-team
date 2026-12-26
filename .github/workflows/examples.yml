@@ -1,0 +1,65 @@
+name: examples
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the example scripts on their sample files and check exit codes
+        shell: bash
+        run: |
+          set -u
+          fails=0
+          expect() {
+            want="$1"; shift
+            "$@" > /tmp/stdout.txt 2> /tmp/stderr.txt
+            got=$?
+            if [ "$got" -eq "$want" ]; then
+              echo "PASS  exit $got (expected $want): $*"
+            else
+              echo "FAIL  exit $got (expected $want): $*"
+              cat /tmp/stdout.txt /tmp/stderr.txt
+              fails=$((fails + 1))
+            fi
+            if [ "$want" -eq 0 ] && [ -s /tmp/stdout.txt ]; then
+              echo "FAIL  exit 0 but stdout was not empty: $*"
+              cat /tmp/stdout.txt
+              fails=$((fails + 1))
+            fi
+          }
+
+          rm -rf state examples/state
+
+          # silent_gate.py: the skeleton, nothing to report
+          expect 0 python3 examples/silent_gate.py
+
+          # silent_watcher.py on the sample feeds
+          expect 0 python3 examples/silent_watcher.py --feed examples/fixtures/feed_day1.xml --state state/ci_w.json
+          expect 0 python3 examples/silent_watcher.py --feed examples/fixtures/feed_day1.xml --state state/ci_w.json
+          expect 1 python3 examples/silent_watcher.py --feed examples/fixtures/feed_day2.xml --state state/ci_w.json
+          expect 0 python3 examples/silent_watcher.py --feed examples/fixtures/feed_day2.xml --state state/ci_w.json
+          expect 2 python3 examples/silent_watcher.py --feed examples/fixtures/missing.xml --state state/ci_w2.json
+
+          # site_spam_check.py on the saved sample sites
+          expect 1 python3 examples/site_spam_check.py --fixtures examples/fixtures/site_clean --state state/ci_clean.json
+          expect 0 python3 examples/site_spam_check.py --fixtures examples/fixtures/site_clean --state state/ci_clean.json
+          expect 1 python3 examples/site_spam_check.py --fixtures examples/fixtures/site_cloaked --state state/ci_cloaked.json
+          expect 2 python3 examples/site_spam_check.py --fixtures examples/fixtures/missing --state state/ci_missing.json
+
+          rm -rf state examples/state
+          if [ "$fails" -ne 0 ]; then
+            echo "$fails check(s) failed"
+            exit 1
+          fi
+          echo "All example checks passed"
