@@ -16,6 +16,9 @@ I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team o
 - [The bot org chart](#the-bot-org-chart)
 - [How handoffs, the digest, the usage power-down and approvals work](#how-the-team-works-together)
 - [What the team has built](#what-the-team-has-built)
+- [TeeMates: a golf app in progress](#teemates-a-golf-app-in-progress)
+- [CurbWell: a trash-valet idea in early planning](#curbwell-a-trash-valet-idea-in-early-planning)
+- [A family road trip planned by Grok Bot](#a-family-road-trip-planned-by-grok-bot)
 - [Lessons learned](#lessons-learned)
 - [What's in this repo](#whats-in-this-repo)
 
@@ -173,6 +176,40 @@ On Dec 25 I sent the whole team to study its own field. Each bot wrote a sourced
 - **Cross-bot rules.** Clear lanes, one hub for anything meant for me, drafts before anything goes out, and my yes on anything public, paid or risky.
 - **Quiet by default.** Scans send nothing when nothing is new, and one line when a source fails.
 
+### TeeMates: a golf app in progress
+
+TeeMates is a local Indiana golf social app, and it is a **specification in progress, not a shipped app**. Nothing has been built yet. It is designed phone-first for older players, with large text and as few taps as possible.
+
+- **Core features in the spec:** email-code sign-in, round logging by typing or voice, tee-time posts and invite-only groups, friends, course and regional leaderboards, a verified course directory, and report and block on every profile and chat. No payments in the app.
+- **How the spec gets written:** the T-Time bot owns the master spec and writes it section by section. On the Dec 25 study day it reviewed the spec against how AI coding agents work and proposed testable acceptance criteria, a non-goals list and a build order, each waiting on my yes.
+- **Next step:** close the gaps T-Time found so the spec is build-ready, then build the app with Grok Build.
+
+Details: [docs/teemates.md](docs/teemates.md).
+
+### CurbWell: a trash-valet idea in early planning
+
+CurbWell is a side-business idea in early planning, **not a running business**. The idea is a local trash-valet service that takes customers' garbage cans from the house to the curb on pickup day and brings them back afterward.
+
+Here is how the bot team could run it:
+
+- A pickup-day calendar for each neighborhood, pulled from city collection schedules.
+- Customer reminders before pickup day.
+- Route and shift planning by neighborhood and pickup day.
+- Sign-up and billing drafts, with my approval before anything is sent or charged.
+- An AEO and local-search launch plan, using the same AI-search audit approach as the steakhouse work.
+
+Details: [docs/curbwell.md](docs/curbwell.md).
+
+### A family road trip planned by Grok Bot
+
+In early October 2026, my primary Grok Bot planned a family drive from Carmel, Indiana to Gilbert, Arizona, and kept helping live during the drive.
+
+- **Route and stops.** It split the three-day drive into workable days, fit in a planned lunch stop at FD's in Springfield, Missouri, and later reworked the plan around the Albuquerque Balloon Fiesta, comparing overnight towns by drive time and by whether they still allowed an early start for the Saturday morning balloon launch.
+- **Hotel picks with live prices.** It pulled live rates from booking sites and compared hotels by price, rating, refund rules and location on the route, for example a Holiday Inn Express on the west side of Oklahoma City at $124 a night, rated 9.4, for the first night. Nothing was booked without a yes.
+- **Food and fun stops.** It suggested stops on the route such as FD's, Buc-ee's, Sid's Diner in El Reno, Tyler's Barbeque and Cadillac Ranch in Amarillo, and the first In-N-Out on the way.
+- **Weather checks.** It checked forecasts for each driving day and for the balloon launch, including a later update when the wind forecast changed.
+- **Hands-free on the road.** During the drive, voice calls asked for cheaper hotels than the ones discussed so far, and the bot came back with live cheaper options in the towns along the way. On the last leg it checked road construction and closures on the mountain route into Gilbert.
+
 ## Lessons learned
 
 1. Give every bot one lane and one owner. Overlap between bots wasted usage until duplicate routines were merged or paused.
@@ -189,6 +226,7 @@ On Dec 25 I sent the whole team to study its own field. Each bot wrote a sourced
 - Grow the picture-book series with the same house style, Easter eggs and marketing playbook, and publish the novel in progress.
 - Build a repeatable AEO audit that checks AI engines directly and tracks a local business through a rebrand.
 - Turn the bot-team setup itself into a template other non-coders can start from.
+- Make the TeeMates golf app spec build-ready and build it with Grok Build.
 
 The pitch is simple: a non-coder can run real publishing, research, marketing and operations work with a well-organized team of Grok Bots, as long as the lanes, handoffs and approvals are clear.
 
@@ -197,6 +235,8 @@ The pitch is simple: a non-coder can run real publishing, research, marketing an
 | Path | What it is |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Lanes, handoffs, the digest, approvals, the usage power-down, and where state lives |
+| [docs/teemates.md](docs/teemates.md) | Sanitized summary of the TeeMates golf app spec, which is still in progress |
+| [docs/curbwell.md](docs/curbwell.md) | The CurbWell trash-valet idea, in early planning, and how the bot team could run it |
 | [docs/routines-and-scripts.md](docs/routines-and-scripts.md) | The script exit-code contract, the conversion process, and the usage-saving approach |
 | [examples/silent_gate.py](examples/silent_gate.py) | The skeleton every silent-gate script starts from |
 | [examples/silent_watcher.py](examples/silent_watcher.py) | A "silent unless new" feed watcher |
