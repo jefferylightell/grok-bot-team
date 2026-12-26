@@ -23,8 +23,9 @@ jobs:
           fails=0
           expect() {
             want="$1"; shift
-            "$@" > /tmp/stdout.txt 2> /tmp/stderr.txt
-            got=$?
+            # GitHub runs bash with -e, so capture the exit code without aborting on expected non-zero exits
+            got=0
+            "$@" > /tmp/stdout.txt 2> /tmp/stderr.txt || got=$?
             if [ "$got" -eq "$want" ]; then
               echo "PASS  exit $got (expected $want): $*"
             else
