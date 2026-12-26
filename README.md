@@ -28,6 +28,7 @@ I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team o
 - [CurbWell: a trash-valet idea in early planning](#curbwell-a-trash-valet-idea-in-early-planning)
 - [A family road trip planned by Grok Bot](#a-family-road-trip-planned-by-grok-bot)
 - [Family history research](#family-history-research)
+- [Fantasy football](#fantasy-football)
 - [Run the examples](#run-the-examples)
 - [Lessons learned](#lessons-learned)
 - [What's in this repo](#whats-in-this-repo)
@@ -234,6 +235,17 @@ The Family Tree bot researches my family history with professional genealogy met
 
 Details: [docs/family-tree.md](docs/family-tree.md).
 
+### Fantasy football
+
+Larry, the fantasy football bot, helps me manage my team in a 12-team Superflex league with standard scoring. He researches players, suggests waiver pickups after the draft, and gives start/sit calls with the reasoning behind them, including injury and inactive checks and a backup plan when a starter is hurt.
+
+- **Daily 49ers news watch.** At 9 AM ET Larry checks the last day of San Francisco 49ers news, with extra attention to the 49ers players on my team. It stays silent unless a player's status or role changes or there's a move to act on.
+- **A script version.** A script that checks the 49ers.com feed, ESPN news, nflverse injury data and Sleeper statuses was built and tested. It stays silent when nothing changed. It hasn't replaced the live watch yet, because the first version dropped the wider news search that catches insider reports early, and Larry is waiting on my answer.
+- **Analyst methods from Larry's study.** On the Dec 25 study day Larry adopted rules used by top analysts: read the Wednesday-to-Friday practice trend, weigh usage (snaps, routes, targets) over box scores, use Vegas implied team totals to break close calls, and handcuff fragile starters in the playoffs.
+- **Real calls.** After Week 1, Larry's usage-based claim list put Demarcus Robinson second as a fill for an injured receiver, and I picked him up. When Purdy missed practice with an ankle injury, Larry tracked the reports day by day and named the backup quarterbacks to start if he sat.
+
+Details: [docs/fantasy-football.md](docs/fantasy-football.md).
+
 ## Lessons learned
 
 1. Give every bot one lane and one owner. Overlap between bots wasted usage until duplicate routines were merged or paused.
@@ -294,6 +306,7 @@ The [examples workflow](.github/workflows/examples.yml) runs these same commands
 | [docs/whos-your-fore.md](docs/whos-your-fore.md) | Sanitized summary of the Who's Your Fore golf app spec, which is still in progress |
 | [docs/curbwell.md](docs/curbwell.md) | The CurbWell trash-valet idea, in early planning, and how the bot team could run it |
 | [docs/family-tree.md](docs/family-tree.md) | How the Family Tree bot researches family history: the Genealogical Proof Standard, evidence classes, the FAN method, the research log and free record sources |
+| [docs/fantasy-football.md](docs/fantasy-football.md) | How Larry helps manage a fantasy football team: player research, waiver pickups, start/sit calls, injury checks, the daily 49ers news watch and analyst methods |
 | [docs/routines-and-scripts.md](docs/routines-and-scripts.md) | The script exit-code contract, the conversion process, and the usage-saving approach |
 | [examples/silent_gate.py](examples/silent_gate.py) | The skeleton every silent-gate script starts from |
 | [examples/silent_watcher.py](examples/silent_watcher.py) | A "silent unless new" feed watcher |
