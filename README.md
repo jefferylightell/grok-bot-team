@@ -1,8 +1,16 @@
 # A one-person company run by a team of Grok Bots
 
+[![examples](https://github.com/jefferylightell/grok-bot-team/actions/workflows/examples.yml/badge.svg)](https://github.com/jefferylightell/grok-bot-team/actions/workflows/examples.yml)
+
 How Jeff, who doesn't write code, built a team of specialist Grok Bots that publish children's books, audit a trading account, track AI-search visibility for a local restaurant, run a job pipeline, and keep their own usage lean.
 
 I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team of Grok Bots, each with its own lane, that handle real parts of my life and my side businesses: two children's picture books on Amazon KDP, a small trading account with its own auditor, answer engine optimization for a Carmel, Indiana steakhouse, a job-application pipeline, and the routines that keep the whole team efficient. The bots and their scripts do the technical work; my part is designing the lanes, the rules and the approvals. Everything here comes from the team's own working files as of Dec 25, 2026, with private details removed.
+
+![Terminal demo: the silent watcher stays quiet when nothing is new and reports a new feed item, and the site spam check flags spam served to search crawlers](assets/demo-terminal.gif)
+
+*The example scripts running on their sample files. Quiet runs exit 0 and print nothing to stdout; a change exits 1 and prints only what changed.*
+
+![Org chart: Jeff approves decisions, the Executive Assistant is the hub, and 16 specialist bots sit in six lanes](assets/org-chart.png)
 
 | | |
 |---|---|
@@ -19,6 +27,7 @@ I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team o
 - [TeeMates: a golf app in progress](#teemates-a-golf-app-in-progress)
 - [CurbWell: a trash-valet idea in early planning](#curbwell-a-trash-valet-idea-in-early-planning)
 - [A family road trip planned by Grok Bot](#a-family-road-trip-planned-by-grok-bot)
+- [Run the examples](#run-the-examples)
 - [Lessons learned](#lessons-learned)
 - [What's in this repo](#whats-in-this-repo)
 
@@ -230,6 +239,38 @@ In early October 2026, my primary Grok Bot planned a family drive from Carmel, I
 
 The pitch is simple: a non-coder can run real publishing, research, marketing and operations work with a well-organized team of Grok Bots, as long as the lanes, handoffs and approvals are clear.
 
+## Run the examples
+
+The scripts in [examples/](examples/) use only the Python 3 standard library, so there is nothing to install. Run these commands from the repo root. They read the sample files in `examples/fixtures/` and keep their saved state under `state/`, which git ignores.
+
+Every script follows the same exit-code contract: **0** means silent (nothing changed, stdout empty), **1** means a change was found (stdout lists only what changed), and **2** means the check failed.
+
+```bash
+# silent_gate.py: the skeleton every silent-gate script starts from (exit 0)
+python3 examples/silent_gate.py; echo "exit $?"
+
+# silent_watcher.py: a feed watcher that stays silent unless something is new
+python3 examples/silent_watcher.py --feed examples/fixtures/feed_day1.xml --state state/demo_w.json; echo "exit $?"   # 0, first run saves a baseline
+python3 examples/silent_watcher.py --feed examples/fixtures/feed_day1.xml --state state/demo_w.json; echo "exit $?"   # 0, nothing new, silent
+python3 examples/silent_watcher.py --feed examples/fixtures/feed_day2.xml --state state/demo_w.json; echo "exit $?"   # 1, one new item
+python3 examples/silent_watcher.py --feed examples/fixtures/feed_day2.xml --state state/demo_w.json; echo "exit $?"   # 0, already reported, silent
+python3 examples/silent_watcher.py --feed examples/fixtures/missing.xml --state state/demo_w2.json; echo "exit $?"    # 2, the feed can't be read
+
+# site_spam_check.py: website and sitemap spam and cloaking check
+python3 examples/site_spam_check.py --fixtures examples/fixtures/site_clean --state state/demo_clean.json; echo "exit $?"     # 1, first check saves a baseline
+python3 examples/site_spam_check.py --fixtures examples/fixtures/site_clean --state state/demo_clean.json; echo "exit $?"     # 0, clean and unchanged, silent
+python3 examples/site_spam_check.py --fixtures examples/fixtures/site_cloaked --state state/demo_cloaked.json; echo "exit $?" # 1, spam served to crawlers
+python3 examples/site_spam_check.py --fixtures examples/fixtures/missing --state state/demo_missing.json; echo "exit $?"      # 2, the saved pages are missing
+```
+
+| Script | Sample files | What you see |
+|---|---|---|
+| [silent_gate.py](examples/silent_gate.py) | none; it is a skeleton whose `fetch()` returns nothing | exit 0, stdout empty |
+| [silent_watcher.py](examples/silent_watcher.py) | `feed_day1.xml`, then `feed_day2.xml` (adds "Version 1.3 released") | baseline 0, repeat 0, new item 1, missing feed 2 |
+| [site_spam_check.py](examples/site_spam_check.py) | `site_clean/` and `site_cloaked/` (saved homepage, crawler, sitemap and sitemap index files) | first clean check 1 (baseline), repeat clean 0, cloaked and spammy 1, missing files 2 |
+
+The [examples workflow](.github/workflows/examples.yml) runs these same commands on every push and checks each exit code, plus that stdout is empty whenever a script exits 0.
+
 ## What's in this repo
 
 | Path | What it is |
@@ -243,6 +284,7 @@ The pitch is simple: a non-coder can run real publishing, research, marketing an
 | [examples/site_spam_check.py](examples/site_spam_check.py) | A website and sitemap spam and cloaking check |
 | [examples/routine_prompts.md](examples/routine_prompts.md) | Sanitized routine prompts that call these scripts |
 | [skills/](skills/) | Two sanitized shared skills: routine-to-script conversion, and bot roster and handoffs |
+| [.github/workflows/examples.yml](.github/workflows/examples.yml) | GitHub Actions check that runs the examples and verifies their exit codes |
 | [LICENSE](LICENSE) | MIT |
 
 The examples are sanitized copies of scripts the team runs. Site names, account details and file locations were replaced with generic ones.
