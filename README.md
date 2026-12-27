@@ -4,7 +4,7 @@
 
 How Jeff, who doesn't write code, built a team of specialist Grok Bots that publish children's books, audit a trading account, track AI-search visibility for a local restaurant, run a job pipeline, and keep their own usage lean.
 
-I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team of Grok Bots, each with its own lane, that handle real parts of my life and my side businesses: two children's picture books on Amazon KDP, a small trading account with its own auditor, answer engine optimization for a Carmel, Indiana steakhouse, a job-application pipeline, and the routines that keep the whole team efficient. The bots and their scripts do the technical work; my part is designing the lanes, the rules and the approvals. Everything here comes from the team's own working files as of Dec 25, 2026, with private details removed.
+I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team of Grok Bots, each with its own lane, that handle real parts of my life and my side businesses: two children's picture books on Amazon KDP, a small trading account with its own auditor, answer engine optimization for a Carmel, Indiana steakhouse, a job-application pipeline, and the routines that keep the whole team efficient. The bots and their scripts do the technical work; my part is designing the lanes, the rules and the approvals. Everything here comes from the team's own working files as of Dec 26, 2026, with private details removed.
 
 ![Terminal demo: the silent watcher stays quiet when nothing is new and reports a new feed item, and the site spam check flags spam served to search crawlers](assets/demo-terminal.gif)
 
@@ -100,6 +100,8 @@ Book Writer and Publisher took two rhyming picture books for ages 4 to 8 all the
 | Easter eggs | Hidden details across the art, and exactly three carried over from the previous book |
 | Disclosure | AI-generated illustrations disclosed on KDP |
 
+**Next up: The Glen.** A new picture-book series set on a fictional Indiana golf course, sharing one world with Say Cheese! (its raccoon becomes the star of Book 1). As of Dec 26, three books are drafted with full illustrations and 32-page draft print interiors: *Bandit's Big Haul*, *Chip Shot and the Nutty Mix-Up*, and a book about staying kind in the face of jealousy, working title *Hawkeye and the Crow-tractors*. None is published yet; a few art fixes are still open, and each one waits on my OK.
+
 ### A trading bot with its own auditor
 
 Robyn trades a small brokerage account of about $90, funded Oct 27, 2026. A separate weekly audit grades her A to F on returns against the market and chip stocks, risk discipline, win rate and rule-following, and writes an action plan with a two-week improvement window when she falls below A. The record is kept honestly, losses included.
@@ -108,6 +110,7 @@ Robyn trades a small brokerage account of about $90, funded Oct 27, 2026. A sepa
 |---|---|
 | Dec 5 | D |
 | Dec 19 | B |
+| Dec 26 | B |
 
 | Closed-trade record | Value |
 |---|---|
@@ -122,6 +125,7 @@ Robyn trades a small brokerage account of about $90, funded Oct 27, 2026. A sepa
 - In the Dec 7 to 19 review window, drawdown stayed within the 5% limit, weekly return beat the chip ETF, and there were zero sizing or reporting violations.
 - Robyn's own study found the core problem: with losses about 5.6 times the size of wins, the strategy would need roughly an 85% win rate to break even. It proposed 10 tighter risk rules, each waiting on my yes.
 - Trading has been paused since Dec 15 while the account holds one position.
+- Dec 26 audit: held at B in a holiday-shortened week with no trades. The account rose 0.43% for the week, matching the Nasdaq-100 ETF and beating the chip ETF by about 5 points, and is up about 1.8% since funding while the chip ETF is down about 20% over the same span. It stays below A because the result comes from one manually held position with no stop-loss, not from Robyn's own signals.
 
 ### Answer engine optimization for a local steakhouse
 
@@ -259,7 +263,7 @@ Details: [docs/fantasy-football.md](docs/fantasy-football.md).
 ## What I'd build next
 
 - Finish moving every routine to scripts and measure the real usage savings per bot.
-- Grow the picture-book series with the same house style, Easter eggs and marketing playbook, and publish the novel in progress.
+- Finish and publish The Glen books, and grow the picture-book series with the same house style, Easter eggs and marketing playbook, and publish the novel in progress.
 - Build a repeatable AEO audit that checks AI engines directly and tracks a local business through a rebrand.
 - Turn the bot-team setup itself into a template other non-coders can start from.
 - Make the Who's Your Fore golf app spec build-ready and build it with Grok Build.
