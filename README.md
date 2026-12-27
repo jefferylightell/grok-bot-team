@@ -100,7 +100,7 @@ Book Writer and Publisher took two rhyming picture books for ages 4 to 8 all the
 | Easter eggs | Hidden details across the art, and exactly three carried over from the previous book |
 | Disclosure | AI-generated illustrations disclosed on KDP |
 
-**Next up: The Glen.** A new picture-book series set on a fictional Indiana golf course, sharing one world with Say Cheese! (its raccoon becomes the star of Book 1). As of Dec 26, three books are drafted with full illustrations and 32-page draft print interiors: *Bandit's Big Haul*, *Chip Shot and the Nutty Mix-Up*, and a book about staying kind in the face of jealousy, working title *Hawkeye and the Crow-tractors*. None is published yet; a few art fixes are still open, and each one waits on my OK.
+**Next up: The Glen.** A new picture-book series set on a fictional Indiana golf course, sharing one world with Say Cheese! (its raccoon becomes the star of Book 1). As of Dec 26, three books are drafted with full illustrations and 32-page draft print interiors: *Bandit's Big Haul*, *Chip Shot and the Nutty Mix-Up*, and a book about staying kind in the face of jealousy, working title *Hawkeye and the Crow-tractors*. *Bandit's Big Haul* and *Chip Shot and the Nutty Mix-Up* were published on Amazon KDP on Dec 26, 2026, after my OK. *Hawkeye and the Crow-tractors* is still a working title and hasn't been submitted yet.
 
 ### A trading bot with its own auditor
 
