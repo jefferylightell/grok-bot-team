@@ -29,6 +29,7 @@ I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team o
 - [A family road trip planned by Grok Bot](#a-family-road-trip-planned-by-grok-bot)
 - [Family history research](#family-history-research)
 - [Fantasy football](#fantasy-football)
+- [Vehicle lemon-law claim prep in minutes](#vehicle-lemon-law-claim-prep-in-minutes)
 - [Run the examples](#run-the-examples)
 - [Lessons learned](#lessons-learned)
 - [What's in this repo](#whats-in-this-repo)
@@ -249,6 +250,15 @@ Larry, the fantasy football bot, helps me manage my team in a 12-team Superflex 
 - **Real calls.** After Week 1, Larry's usage-based claim list put Demarcus Robinson second as a fill for an injured receiver, and I picked him up. When Purdy missed practice with an ankle injury, Larry tracked the reports day by day and named the backup quarterbacks to start if he sat.
 
 Details: [docs/fantasy-football.md](docs/fantasy-football.md).
+
+### Vehicle lemon-law claim prep in minutes
+
+When a family vehicle spent months going back and forth to the dealership for recurring transmission, AWD and brake-system faults, assembling a formal lemon-law claim by hand would normally take hours of digging through invoices, calculating days out of service, and cross-checking dates and mileages. Personal details, VINs and case numbers stay private, so this covers the workflow only.
+
+- **Invoice extraction from a stack of PDFs.** The Executive Assistant pulled a forwarded email containing 10 dealership repair-order PDFs, converted and parsed every page, and automatically caught two things a tired human could easily miss: two of the PDFs were exact duplicates (leaving 9 unique repair orders), and the dealer's printed service history referenced an extra towing repair order that wasn't attached.
+- **Exact timeline and day-count math.** In minutes, it extracted every repair order number, open and close date, mileage in and out, verbatim customer complaint, and key repair—and calculated exact days out of service per visit plus unique calendar days (accounting for same-day close/reopen overlaps), along with the date and mileage of the very first repair attempt.
+- **Discrepancy checks before signing.** It flagged where rough memory estimates didn't match the dealership's actual invoices (such as gap periods when the car was back home and missing loaner-mileage logs), so nothing inaccurate would go onto a formal legal notice.
+- **Signable claim summary and draft notice.** It produced both a clean, visit-by-visit signable table and a formal written notice draft—turning an afternoon of tedious legal prep into a few minutes of review, with every send still waiting on a human yes.
 
 ## Lessons learned
 
