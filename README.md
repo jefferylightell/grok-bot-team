@@ -30,6 +30,7 @@ I'm Jeff, and I'm not a developer. I don't write code. What I do is run a team o
 - [Family history research](#family-history-research)
 - [Fantasy football](#fantasy-football)
 - [Vehicle lemon-law claim prep in minutes](#vehicle-lemon-law-claim-prep-in-minutes)
+- [Formula-driven restaurant staff scheduler](#formula-driven-restaurant-staff-scheduler)
 - [Run the examples](#run-the-examples)
 - [Lessons learned](#lessons-learned)
 - [What's in this repo](#whats-in-this-repo)
@@ -259,6 +260,15 @@ When a family vehicle spent months going back and forth to the dealership for re
 - **Exact timeline and day-count math.** In minutes, it extracted every repair order number, open and close date, mileage in and out, verbatim customer complaint, and key repair—and calculated exact days out of service per visit plus unique calendar days (accounting for same-day close/reopen overlaps), along with the date and mileage of the very first repair attempt.
 - **Discrepancy checks before signing.** It flagged where rough memory estimates didn't match the dealership's actual invoices (such as gap periods when the car was back home and missing loaner-mileage logs), so nothing inaccurate would go onto a formal legal notice.
 - **Signable claim summary and draft notice.** It produced both a clean, visit-by-visit signable table and a formal written notice draft—turning an afternoon of tedious legal prep into a few minutes of review, with every send still waiting on a human yes.
+
+### Formula-driven restaurant staff scheduler
+
+For a Carmel, Indiana steakhouse, I used Grok Bot to design and iterate a full weekly staff-scheduling workbook in pure spreadsheet formulas—no macros, no VBA, and ready for Excel or Google Sheets. Restaurant and staff names stay private, so this covers the design only.
+
+- **Single-tab manager input.** The manager edits only the `Staff Roster` tab (adding staff, sections, positions, shifts and unavailability). Nearly 2,000 live formulas across `Schedule`, `Staff Roster` and `Lists` build the printable Wednesday-through-Tuesday weekly schedule automatically.
+- **10-factor automatic ranking with deterministic tiebreaks.** Each employee is scored 1 to 10 across ten performance criteria. Formulas rank the entire roster automatically, breaking ties by Reliability first, then Punctuality, and moving left to right through Professionalism. Within each floor section (Manage, Captain/Lead Trainer, Front, Back and more), staff appear in rank order automatically while keeping their assigned shifts when ranks move.
+- **Automatic gap and conflict detection.** Marking someone unavailable shades that day dark gray; assigning a shift on an unavailable day triggers a red `CONFLICT` highlight. An earlier iteration with over 2,400 formulas also added role filtering, open-shift `GAP` counters and color-coded manual overrides.
+- **Built and tested end to end.** The bot generated the `.xlsx` workbooks, ran formula and layout checks, and rendered PDF and CSV exports so the schedule printed cleanly on the floor—and another bot watches the weekly schedule email to put my own shifts onto my calendar.
 
 ## Lessons learned
 
